@@ -12,12 +12,12 @@
 
 const SITE = {
   name: "AI 落地学习站",
-  tagline: "WorkBuddy · Codex · FDE 三大学习路径",
+  tagline: "Codex · WorkBuddy · FDE · DeepSeek Harness 学习路径",
   heroKicker: "边学 · 边做 · 边分享",
   heroTitle: "不做「懂很多」的人，<br>做一个真正<em>用起来</em>的人。",
   heroDesc:
-    "这里是个人 AI 学习站点：记录学习 Codex（AI 工程搭档）、WorkBuddy（桌面智能工作台）" +
-    "与 FDE（企业 AI 应用落地）时亲手跑通的步骤、踩过的坑和能直接复用的提示词。",
+    "这里是个人 AI 学习站点：记录学习 Codex（AI 工程搭档）、WorkBuddy（桌面智能工作台）、" +
+    "DeepSeek Harness（AI 智能体框架）与 FDE（企业 AI 应用落地）时亲手跑通的步骤、踩过的坑和能直接复用的提示词。",
   principle:
     "我相信最好的学习，不是收藏更多教程，而是完成一个又一个看得见的小作品。",
   principleSub: "学习原则 #01：先让 AI 读懂项目 / 任务，再让它动手。",
@@ -977,6 +977,333 @@ const TRACKS = [
               { q: "案例沉淀六要素不包括？", options: ["客户原来的问题", "客户老板的星座", "数据变化", "下次怎么复制"], answer: 1, explain: "六要素全部围绕业务事实与可复制性。" },
               { q: "复盘时遇到失败应该？", options: ["隐瞒", "诚实记录，失败也是方法论的一部分", "怪客户", "删掉记录"], answer: 1, explain: "真实复盘才有真实成长。" },
               { q: "样板案例对成交的作用是？", options: ["没有作用", "证明你干过、干成了、知道怎么复制", "只是装饰", "增加篇幅"], answer: 1, explain: "案例是信任的载体，胜过自我宣传。" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+
+  /* ==========================================================================
+   * 路径四：DeepSeek Harness —— AI 智能体框架（下载安装与使用教程）
+   * 内容参考：官方 README（deepseek-ai/deepseek-harness）、ai-indeed 安装教程、
+   *          社区免安装版与 dsh-codex-connect 插件文档、推文讨论
+   * ======================================================================== */
+  {
+    id: "dsh",
+    title: "DeepSeek Harness",
+    subtitle: "AI 智能体框架 · 下载安装与使用教程",
+    icon: "🐋",
+    color: "#4d6bfe",
+    desc:
+      "DeepSeek Harness（简称 dsh）是 DeepSeek 官方开源的智能体框架：一切皆插件，由 Cordis 驱动。本路径从下载安装（npx 一键启动 / Windows 免安装版 / 源码构建）到首次配置、插件体系、Codex 联动与避坑，带你跑通第一个智能体任务。",
+    tags: ["npx 安装", "Web UI", "插件体系", "Codex 联动", "避坑"],
+    modules: [
+      {
+        title: "模块 1 · 认识 DeepSeek Harness",
+        lessons: [
+          {
+            id: "dsh-1-1",
+            title: "dsh 是什么：DeepSeek 官方开源智能体框架",
+            objectives: [
+              "理解 dsh 的定位：agent harness（智能体驾驶舱）",
+              "知道「一切皆插件」的架构核心",
+              "了解开发者预览版的版本状态"
+            ],
+            sections: [
+              { h: "一句话定位", p: "DeepSeek Harness（简称 dsh）是 DeepSeek AI 官方开源的智能体框架：你在桌面窗口 / Web UI 里给 AI 派活，它帮你写代码、整理文件、完成多步任务。官方项目：github.com/deepseek-ai/deepseek-harness。" },
+              { h: "一切皆插件", p: "它的架构核心是「一切皆插件」（everything is a plugin），由 Cordis 框架驱动：模型提供方、工具、技能（Skills）、MCP、界面、搜索……全部由插件组合而成。你可以像拼乐高一样组装自己的智能体环境。" },
+              { h: "当前版本状态", tip: "目前处于开发者预览（developer preview）阶段，迭代很快，官方明确提示会有破坏性兼容变更。学习时留意版本号，升级前看 Release 说明。" },
+              { h: "与 Codex / WorkBuddy 的关系", p: "三者都是「让 AI 干活」的工具：Codex 专注代码工程交付，WorkBuddy 专注办公与桌面自动化，dsh 是更底层的开源框架——模型可换、工具可插、界面可定制，甚至能把 Codex 模型接进来用（见模块 4 的 Codex 联动）。" }
+            ],
+            summary: [
+              "dsh = DeepSeek 官方开源的 agent harness，让 AI 在受控环境里干活",
+              "架构核心：一切皆插件，由 Cordis 驱动",
+              "开发者预览阶段，会有破坏性兼容变更",
+              "与 Codex、WorkBuddy 互补：它是最底层的可定制框架"
+            ],
+            quiz: [
+              { q: "dsh 的架构核心是什么？", options: ["单一内置模型", "一切皆插件，由 Cordis 驱动", "纯 Python 脚本", "不可扩展"], answer: 1, explain: "模型、工具、界面都由插件组合，可自由增删。" },
+              { q: "当前 dsh 处于什么阶段？", options: ["正式版", "开发者预览，可能有破坏性变更", "已停止维护", "仅内部使用"], answer: 1, explain: "开发者预览阶段迭代快，升级前要看 Release 说明。" },
+              { q: "dsh 与 Codex 的关系是？", options: ["完全相同", "dsh 是更底层的开源框架，可接入 Codex 模型", "互相冲突", "dsh 是 Codex 的付费版"], answer: 1, explain: "dsh 提供可定制的智能体环境，Codex 模型可作为其中一种模型接入。" }
+            ]
+          },
+          {
+            id: "dsh-1-2",
+            title: "三种安装形态，怎么选",
+            objectives: [
+              "知道 npx / 免安装版 / 源码构建三种方式",
+              "按自己的情况选择安装方式",
+              "理解「程序目录 ≠ 工作区」"
+            ],
+            sections: [
+              { h: "方式一：npx 一条命令（新手推荐）", p: "装好 Node.js 后运行 npx @deepseek-ai/dsh web 即可启动 Web UI。程序放在 npm 缓存里，升级靠重新执行命令拉新版本。" },
+              { h: "方式二：Windows 免安装版", p: "社区打包的免安装版本（DeepSeekHarness.exe，约 238MB），内置 Node.js 和 dsh，解压即用，完全不用碰命令行。" },
+              { h: "方式三：源码构建", p: "git clone 官方仓库 → pnpm install → pnpm run build → pnpm dsh web。适合开发者、想改框架或调试插件的人。" },
+              { h: "核心认知：程序目录 ≠ 工作区", list: ["程序本体（安装目录 / npm 缓存）：只读心态对待，别往里放自己的东西", "你的数据（会话、配置、密钥）都在 $DSH_HOME（默认 ~/.dsh）", "工作区：启动时所在目录 / Web UI 里选中的目录，是 AI 干活的地盘", "升级程序不会碰工作区和数据，反之亦然"] }
+            ],
+            summary: [
+              "三种方式：npx 一键（最快）、免安装版（零命令行）、源码构建（可定制）",
+              "新手用 npx 或免安装版，开发者用源码构建",
+              "程序目录 ≠ 工作区：一个装程序，一个给 AI 干活",
+              "所有个人数据都在 $DSH_HOME"
+            ],
+            quiz: [
+              { q: "零命令行基础的 Windows 用户最适合？", options: ["源码构建", "免安装版（解压双击即用）", "自己编译", "手写配置"], answer: 1, explain: "免安装版内置 Node.js 和 dsh，开箱即用。" },
+              { q: "你的会话、配置、密钥存在哪里？", options: ["程序安装目录", "$DSH_HOME（默认 ~/.dsh）", "工作区目录", "系统临时目录"], answer: 1, explain: "$DSH_HOME 是 dsh 唯一会写入个人数据的地方。" },
+              { q: "升级程序会影响工作区吗？", options: ["会，全删", "不会，两者完全独立", "看运气", "会覆盖"], answer: 1, explain: "程序与数据分离，升级安全。" }
+            ]
+          }
+        ]
+      },
+      {
+        title: "模块 2 · 下载安装",
+        lessons: [
+          {
+            id: "dsh-2-1",
+            title: "环境准备：装好 Node.js",
+            objectives: [
+              "安装 Node.js 并验证版本",
+              "知道国内网络加速方法",
+              "了解免安装版无需 Node.js"
+            ],
+            sections: [
+              { h: "为什么需要 Node.js", p: "dsh 是 Node.js 程序。npx 方式需要 Node.js（推荐 LTS 版本）。Windows 免安装版已内置 Node.js，无需单独安装。" },
+              { h: "安装 Node.js", list: ["到官网 nodejs.org 下载 LTS 安装包（Windows 选 .msi）", "一路「下一步」完成安装", "国内用户下载慢，可用 npmmirror 的 Node 镜像加速"] },
+              { h: "验证安装", code: "node -v\nnpm -v\n# 能打印出版本号即安装成功", codeLang: "bash" },
+              { h: "国内网络加速", tip: "npx 首次运行会自动下载 dsh 包，需要联网。网络慢时配置镜像：npm config set registry https://registry.npmmirror.com" }
+            ],
+            summary: [
+              "npx 方式需要 Node.js LTS，免安装版已内置",
+              "安装后 node -v / npm -v 验证",
+              "国内用户可配 npmmirror 镜像加速",
+              "免安装版用户可跳过本课直接看 L5"
+            ],
+            quiz: [
+              { q: "npx 方式安装 dsh 的前置条件是？", options: ["Python", "Node.js", "Docker", "不需要任何东西"], answer: 1, explain: "dsh 是 Node.js 程序，npx 方式需要 Node.js。" },
+              { q: "验证 Node.js 装好的命令是？", options: ["ping node", "node -v && npm -v", "start node", "dir node"], answer: 1, explain: "能打印版本号即成功。" },
+              { q: "国内下载慢怎么办？", options: ["放弃", "配置 npm 镜像加速", "多装几次", "换电脑"], answer: 1, explain: "npm config set registry 指向国内镜像即可。" }
+            ]
+          },
+          {
+            id: "dsh-2-2",
+            title: "方式一：npx 一条命令启动 Web UI",
+            objectives: [
+              "跑通 npx @deepseek-ai/dsh web",
+              "知道默认地址 http://127.0.0.1:3080",
+              "会用 headless 模式验证链路"
+            ],
+            sections: [
+              { h: "启动命令", code: "npx @deepseek-ai/dsh web", codeLang: "bash" },
+              { h: "预期输出", p: "命令会打印 Web UI 的访问地址，默认是 http://127.0.0.1:3080。用浏览器打开即可看到界面。首次启动时，web profile 会从随附模板自动初始化。" },
+              { h: "注意：先选工作区", p: "首次打开后，会话输入框不可用——你需要先在界面的工作区选择器里选择（或添加）一个工作区，AI 才能开始干活。这是官方 quickstart 流程的第一步。" },
+              { h: "验证 CLI 链路（headless 模式）", code: "dsh --profile headless \"Say hello in one line.\"", codeLang: "bash" },
+              { p: "成功后，进程会打印 agent 的最终回答并退出（退出码 0）。注意：dsh 启动器只解析属于自己的参数（--profile、--patch 等），其后的内容全部交给被启动的 profile——所以上面的任务文本会被当作对话内容传给 agent。" }
+            ],
+            summary: [
+              "npx @deepseek-ai/dsh web 一条命令启动",
+              "Web UI 默认地址 http://127.0.0.1:3080",
+              "首次使用先选/创建工作区，输入框才可用",
+              "headless 模式可快速验证整条链路是否通"
+            ],
+            quiz: [
+              { q: "dsh Web UI 的默认地址是？", options: ["http://127.0.0.1:3000", "http://127.0.0.1:3080", "http://localhost:8080", "http://0.0.0.0:80"], answer: 1, explain: "默认 3080 端口。" },
+              { q: "首次打开界面，输入框不可用怎么办？", options: ["重装", "先选择或添加一个工作区", "重启电脑", "等一天"], answer: 1, explain: "先定好 AI 干活的地盘（工作区），才能开聊。" },
+              { q: "headless 模式的作用是？", options: ["美化界面", "在无界面下验证整条链路", "卸载 dsh", "加速网络"], answer: 1, explain: "一次性任务模式，验证「装好了、能跑通」。退出码 0 即成功。" }
+            ]
+          },
+          {
+            id: "dsh-2-3",
+            title: "方式二：Windows 免安装版 & 方式三：源码构建",
+            objectives: [
+              "会用免安装版三步启动",
+              "掌握源码构建流程",
+              "按场景选对安装方式"
+            ],
+            sections: [
+              { h: "免安装版三步", list: ["下载 DeepSeekHarness-win32-x64-0.1.0-rc.5.zip（约 238MB，在 Releases 页面）", "解压到任意目录（如 D:\\dsh），双击 DeepSeekHarness.exe", "若 SmartScreen 提示（应用尚未签名），点「更多信息 → 仍要运行」"] },
+              { h: "首次启动", p: "会弹出「选择数据位置」对话框：选一个放数据的目录（默认用户目录下的 DeepSeek Harness 文件夹即可）。之后可在 File → Change Data Location… 更改。" },
+              { h: "源码构建", code: "git clone https://github.com/deepseek-ai/deepseek-harness.git\ncd deepseek-harness\npnpm install\npnpm run build\npnpm dsh web", codeLang: "bash" },
+              { h: "选择建议", list: ["零基础 Windows 用户 → 免安装版（解压双击即用）", "想最快体验、常更新 → npx 方式", "开发者、想改框架或调试插件 → 源码构建"] }
+            ],
+            summary: [
+              "免安装版：下载 → 解压 → 双击 exe，三步启动",
+              "首次启动选好数据位置，之后可随时更改",
+              "源码构建：clone → pnpm install → build → dsh web",
+              "按基础与需求选方式，不一定要全学"
+            ],
+            quiz: [
+              { q: "免安装版启动方式是？", options: ["命令行输入", "解压后双击 DeepSeekHarness.exe", "编译源码", "导入注册表"], answer: 1, explain: "内置一切，双击即用。" },
+              { q: "SmartScreen 提示时应该？", options: ["直接删除", "更多信息 → 仍要运行（未签名应用正常提示）", "卸载系统", "忽略并退出"], answer: 1, explain: "未签名的社区打包应用会出现提示，确认来源可信即可运行。" },
+              { q: "想调试 dsh 插件源码，选哪种方式？", options: ["免安装版", "源码构建", "npx", "任何方式都一样"], answer: 1, explain: "源码构建才能改框架、调试插件。" }
+            ]
+          }
+        ]
+      },
+      {
+        title: "模块 3 · 首次配置与使用",
+        lessons: [
+          {
+            id: "dsh-3-1",
+            title: "$DSH_HOME：你的所有数据都在这里",
+            objectives: [
+              "掌握 $DSH_HOME 目录结构",
+              "知道备份与迁移的方法",
+              "会读 settings.yaml 配置"
+            ],
+            sections: [
+              { h: "目录结构", code: "~/.dsh/\n├── profiles/        # 各 profile 的配置组合\n├── sessions/        # 会话日志（每次对话的持久化记录）\n├── storages/        # 插件存放的持久数据\n├── settings.yaml    # 设置（默认预设、默认模型等）\n└── .credentials.yaml # 凭据：明文 API 密钥只在这里", codeLang: "text" },
+              { h: "三个实用推论", list: ["备份 = 备份这个目录：会话、配置、凭据全在这，程序本体随时可重装", "出问题先看 settings.yaml 和 profiles 下的配置对不对，而不是删程序", "换机器迁移 = 带上这个目录，配置和会话历史就跟着走（凭据文件别进 git）"] },
+              { h: "settings.yaml 长什么样", code: "agent-presets:\n  default: standard\nagent-default-model:\n  provider: deepseek-official\n  model: deepseek-v4-flash\n  reasoningEffort: high", codeLang: "yaml" },
+              { h: "凭据安全", tip: "API 密钥以明文存在 .credentials.yaml，只保存在本地。别把这个文件提交到 git、别截图发群。" }
+            ],
+            summary: [
+              "$DSH_HOME（默认 ~/.dsh）是唯一写个人数据的地方",
+              "目录：profiles / sessions / storages / settings.yaml / .credentials.yaml",
+              "备份、迁移、排错都围绕这个目录",
+              "密钥明文存本地，千万别进 git"
+            ],
+            quiz: [
+              { q: "API 密钥存在哪个文件？", options: ["settings.yaml", ".credentials.yaml", "config.json", "README"], answer: 1, explain: "凭据单独存放在 .credentials.yaml。" },
+              { q: "备份 dsh 应该备份什么？", options: ["程序安装目录", "$DSH_HOME 整个目录", "工作区", "npm 缓存"], answer: 1, explain: "会话、配置、凭据全在 $DSH_HOME。" },
+              { q: "换机器迁移的正确做法是？", options: ["重装后手动重建所有会话", "把 $DSH_HOME 带到新机器", "只拷程序", "导出截图"], answer: 1, explain: "带上数据目录，配置与历史都跟着走。" }
+            ]
+          },
+          {
+            id: "dsh-3-2",
+            title: "配置密钥与工作区，跑通第一个会话",
+            objectives: [
+              "配置 DeepSeek API Key",
+              "正确选择工作区",
+              "完成第一个真实会话并知道排查位置"
+            ],
+            sections: [
+              { h: "配置 API Key", p: "进入 Settings → Models，粘贴你的 DeepSeek API Key（在 platform.deepseek.com 创建）。密钥只存本地数据目录，不会上传。" },
+              { h: "选择工作区", p: "工作区 = AI 允许触碰的文件夹。第一次务必选一个专门的练习目录（如 D:\\dsh-workspace），别直接给整个磁盘或重要项目。" },
+              { h: "跑通第一个会话", code: "试试这些任务：\n1) 「看看这个文件夹里有什么，总结一下」\n2) 「把 README 里的链接整理成清单」\n3) 「写一个 Python 脚本，把当前目录的 CSV 合并成一个文件」\n观察它如何规划、调用工具、展示执行过程。", codeLang: "text" },
+              { h: "出问题看哪里", list: ["数据目录下 logs\\server.log（服务器日志）", "桌面版的小配置（只记录数据目录路径）在 %APPDATA%\\DeepSeekHarness\\config.json", "先查 settings.yaml 和 profiles 配置，再考虑重装"] }
+            ],
+            summary: [
+              "Settings → Models 粘贴 API Key，只存本地",
+              "工作区 = AI 允许触碰的文件夹，先给练习目录",
+              "从「总结文件夹」这类小任务开始",
+              "排错：先配置、再日志、最后重装"
+            ],
+            quiz: [
+              { q: "配置模型密钥的位置是？", options: ["Settings → Models", "系统设置", "BIOS", "任务管理器"], answer: 0, explain: "界面里 Settings → Models 粘贴 API Key。" },
+              { q: "第一次使用，工作区应该选？", options: ["整个 C 盘", "一个专门的练习目录", "桌面", "系统目录"], answer: 1, explain: "最小授权：先给练习目录，安全又可控。" },
+              { q: "服务器日志在哪个位置？", options: ["数据目录下 logs\\server.log", "C:\\Windows", "npm 缓存", "回收站"], answer: 0, explain: "数据目录下的 server.log 是排错第一现场。" }
+            ]
+          },
+          {
+            id: "dsh-3-3",
+            title: "模型与插件：dsh 的插件体系",
+            objectives: [
+              "理解「一切皆插件」如何落地",
+              "会用插件管理命令",
+              "会配置默认模型路由"
+            ],
+            sections: [
+              { h: "一切皆插件", p: "dsh 的能力都是插件组合出来的：LLM 提供方、工具、技能（Skills）、MCP、搜索、界面……都可以通过插件增删。装插件前看它的说明与权限要求。" },
+              { h: "插件管理命令", code: "dsh plugin --profile web add <插件名>\ndsh plugin --profile web list\ndsh plugin --profile web remove <插件名>", codeLang: "bash" },
+              { h: "默认模型路由", p: "在 settings.yaml 的 agent-default-model 里配置默认模型（provider + model + reasoningEffort）。dsh 原生接 DeepSeek 官方模型，也可以通过插件接其他提供方。" },
+              { h: "找插件", p: "GitHub 上带 dsh-plugin 话题的仓库、npm 上 dsh- 前缀的包，都是插件生态的一部分。插件是开发者预览期最活跃的地方，也最容易踩坑——优先用官方和社区验证过的。" }
+            ],
+            summary: [
+              "模型、工具、技能、界面都是插件",
+              "插件命令：add / list / remove（带 profile）",
+              "默认模型在 settings.yaml 的 agent-default-model 配置",
+              "插件生态活跃，装前看说明与权限"
+            ],
+            quiz: [
+              { q: "dsh 的模型、工具、界面是如何组织的？", options: ["全部内置写死", "全部由插件组合", "靠配置文件硬编码", "每次手写"], answer: 1, explain: "一切皆插件：增删插件即增删能力。" },
+              { q: "添加插件用什么命令？", options: ["dsh plugin --profile web add <插件名>", "install plugin", "npm add", "dsh install"], answer: 0, explain: "插件管理走 dsh plugin 命令，注意带 profile。" },
+              { q: "默认模型在哪里配置？", options: ["环境变量", "settings.yaml 的 agent-default-model", "浏览器设置", "BIOS"], answer: 1, explain: "settings.yaml 里配置 provider、model、reasoningEffort。" }
+            ]
+          }
+        ]
+      },
+      {
+        title: "模块 4 · 进阶与避坑",
+        lessons: [
+          {
+            id: "dsh-4-1",
+            title: "Codex 联动：把 ChatGPT/Codex 模型接进 dsh",
+            objectives: [
+              "了解 dsh-codex-connect 插件",
+              "会安装插件并完成 ChatGPT 登录",
+              "知道联动的安全边界"
+            ],
+            sections: [
+              { h: "为什么联动", p: "用你的 ChatGPT 订阅（Codex 模型）来驱动 dsh：模型走 Harness 正常的 LLM 服务，流式输出、工具调用、审批、文件权限等仍是 Harness 自己的。注意：这不是把 ChatGPT 订阅变成 OpenAI Platform API 凭据。" },
+              { h: "安装插件", code: "dsh plugin --profile web add dsh-codex-connect@alpha\ndsh web", codeLang: "bash" },
+              { h: "登录与检查", code: "dsh plugin --profile web exec dsh-codex-connect login\ndsh plugin --profile web exec dsh-codex-connect status\ndsh plugin --profile web exec dsh-codex-connect doctor", codeLang: "bash" },
+              { h: "使用", p: "登录后，在 Settings → Plugins → Codex Connect 管理账号；Codex 模型会出现在 Harness 的模型选择器里，可设为默认模型（agent-default-model 配 provider: openai-codex）。OAuth 凭据存在 $DSH_HOME/.openai-codex-auth.json。" },
+              { h: "安全边界", tip: "OAuth 只接受本机回环地址；诊断命令只读元数据、不打印令牌。涉及生产环境与真实用户数据时仍要人工确认。" }
+            ],
+            summary: [
+              "dsh-codex-connect 让 ChatGPT/Codex 模型跑在 dsh 里",
+              "安装：dsh plugin --profile web add dsh-codex-connect@alpha",
+              "登录/检查：login / status / doctor",
+              "模型归 Harness 管，OAuth 凭据存本地，别外泄"
+            ],
+            quiz: [
+              { q: "把 Codex 模型接进 dsh 靠什么？", options: ["改 BIOS", "dsh-codex-connect 插件", "买硬件", "不用插件"], answer: 1, explain: "插件化安装，登录 ChatGPT 后模型即用。" },
+              { q: "安装 Codex Connect 的命令是？", options: ["dsh plugin --profile web add dsh-codex-connect@alpha", "pip install codex", "git clone codex", "npm i codex"], answer: 0, explain: "走 dsh 插件体系安装。" },
+              { q: "Codex OAuth 凭据存在哪里？", options: ["公开仓库", "$DSH_HOME/.openai-codex-auth.json（本地）", "浏览器缓存", "邮件"], answer: 1, explain: "凭据只在本地，别提交进 git。" }
+            ]
+          },
+          {
+            id: "dsh-4-2",
+            title: "升级、卸载、备份与排错",
+            objectives: [
+              "掌握三种安装方式的升级方法",
+              "知道如何干净卸载",
+              "建立排错顺序与备份习惯"
+            ],
+            sections: [
+              { h: "npx 方式升级", p: "重新执行 npx @deepseek-ai/dsh web 会自动拉取新版本；想固定版本可显式指定版本号。开发者预览期升级前先看 Release 说明。" },
+              { h: "源码方式升级", code: "git pull\npnpm install\npnpm run build", codeLang: "bash" },
+              { h: "卸载清理", list: ["npx 方式：删除 ~/.dsh（先备份！）+ 清理 npm 缓存中的 @deepseek-ai/dsh", "源码方式：删除 clone 目录 + 删除 ~/.dsh", "免安装版：删除解压目录（可选删除 %APPDATA%\\DeepSeekHarness 和数据目录）"] },
+              { h: "排错顺序", list: ["先看 settings.yaml / profiles 配置对不对", "看数据目录 logs\\server.log", "确认工作区与权限设置", "版本兼容：预览期升级可能有破坏性变更，先读 Release"] },
+              { h: "备份与迁移", tip: "备份 = 备份 $DSH_HOME；迁移 = 把 $DSH_HOME 带到新机器。.credentials.yaml 别进 git。" }
+            ],
+            summary: [
+              "升级：npx 重跑拉新版 / git pull 重建 / 免安装版换新包",
+              "卸载：删数据目录（先备份）+ 清程序缓存",
+              "排错：配置 → 日志 → 工作区权限 → 版本兼容",
+              "备份 $DSH_HOME 一切无忧"
+            ],
+            quiz: [
+              { q: "npx 方式如何升级？", options: ["删掉重装系统", "重新执行 npx @deepseek-ai/dsh web 拉新版本", "等待自动升级", "手动下载源码"], answer: 1, explain: "npx 每次运行检查版本，重跑即可拉新。" },
+              { q: "卸载前必须做的是？", options: ["格式化硬盘", "备份 $DSH_HOME", "删除 git", "注销账号"], answer: 1, explain: "数据全在 $DSH_HOME，先备份再删。" },
+              { q: "出问题的第一排查点是？", options: ["重装 dsh", "先看 settings.yaml 和 profiles 配置", "换电脑", "删数据"], answer: 1, explain: "先查配置，再查日志，最后才考虑重装。" }
+            ]
+          },
+          {
+            id: "dsh-4-3",
+            title: "常见坑与高效使用",
+            objectives: [
+              "知道 token 消耗等常见坑",
+              "学会控制成本与任务范围",
+              "重视运行过程可见性"
+            ],
+            sections: [
+              { h: "token 消耗可能很大", p: "社区实测反馈：用 dsh 跑大型代码任务时 token 消耗可观——有用户报告 9k 行代码的任务产生了约 1200 万 token 消耗、2MB 的日志。大任务前先规划范围。" },
+              { h: "限制 token 的副作用", p: "有用户反馈：强行把单次 token 上限设得太低，dsh 可能直接「摆烂」——交不出完整结果。限制要合理，别设到完不成任务的程度。" },
+              { h: "运行过程可见性", p: "开发者关心的关键点：dsh 是否把运行过程暴露清楚，直接影响排查问题的效率。选带执行日志 / 过程展示的界面与 profile，便于观察每一步做了什么。" },
+              { h: "高效使用建议", list: ["小任务小范围：先 headless 验证链路，再上大任务", "用 profile 隔离不同场景（工作 / 学习 / 试验）", "定期备份 $DSH_HOME", "关注 Release 与插件生态，别用过期的教程", "敏感操作保持人工确认"] }
+            ],
+            summary: [
+              "大型任务 token 消耗惊人，先规划范围",
+              "token 上限设太低会导致任务交不出结果",
+              "重视运行过程可见性，便于排错",
+              "小步验证、profile 隔离、定期备份、关注版本"
+            ],
+            quiz: [
+              { q: "关于 dsh 的 token 消耗，正确的是？", options: ["几乎不消耗", "大型代码任务消耗可观，需先规划范围", "与任务无关", "免费无限"], answer: 1, explain: "社区实测大任务可达千万级 token，先小后大。" },
+              { q: "把 token 上限设得太低会怎样？", options: ["更快", "可能交不出完整结果（摆烂）", "没影响", "更省电"], answer: 1, explain: "限制要合理，留足完成任务的空间。" },
+              { q: "为什么要在意运行过程可见性？", options: ["好看", "直接影响排查效率", "没意义", "省 token"], answer: 1, explain: "看得清每一步，才能快速定位问题。" }
             ]
           }
         ]
